@@ -33,16 +33,13 @@ Settings ← Pages ← Source: `Deploy from a branch` ← Branch: `main` ومج�
 2. الاسم: `GitHub Upload`، الصلاحية: **Admin** (لازمة للتوقيع التلقائي).
 3. حمّل ملف `AuthKey_XXXX.p8` (يُحمّل مرة واحدة فقط) واحفظ **Key ID** و **Issuer ID**.
 4. رقم الفريق (Team ID) الخاص بك هو `JDT2S456ZY` وهو مضبوط مسبقاً، فلا حاجة لإضافته.
-5. حوّل ملف المفتاح إلى نص base64 في PowerShell:
-   ```powershell
-   [Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\Users\اسمك\Downloads\AuthKey_XXXX.p8")) | Set-Clipboard
-   ```
+5. افتح ملف `AuthKey_XXXX.p8` بالمفكرة (Notepad) وانسخ كل ما فيه.
 6. في GitHub: Settings ← Secrets and variables ← Actions ← **New repository secret** وأضف ثلاثة:
    | Name | القيمة |
    |---|---|
    | `ASC_KEY_ID` | Key ID |
    | `ASC_ISSUER_ID` | Issuer ID |
-   | `ASC_KEY_P8_BASE64` | النص المنسوخ من الخطوة 5 |
+   | `ASC_KEY_P8` | محتوى ملف ‎.p8 كاملاً (من BEGIN إلى END) |
 
 ### 4) أنشئ سجل التطبيق في App Store Connect
 1. developer.apple.com ← Identifiers ← **+** ← App IDs ← App ← Bundle ID (Explicit): `com.mgodyy.mawid` ← فعّل لا شيء إضافي ← Register.

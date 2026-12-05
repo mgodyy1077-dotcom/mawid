@@ -96,11 +96,16 @@ struct CountdownBreakdown: View {
     var body: some View {
         if target > now {
             let parts = Calendar.current.dateComponents([.day, .hour, .minute, .second], from: now, to: target)
-            HStack(spacing: 10) {
-                unit(parts.day ?? 0, "Days")
-                unit(parts.hour ?? 0, "Hours")
-                unit(parts.minute ?? 0, "Minutes")
-                unit(parts.second ?? 0, "Seconds")
+            VStack(spacing: 8) {
+                Text("Until the day begins")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                HStack(spacing: 10) {
+                    unit(parts.day ?? 0, "Days")
+                    unit(parts.hour ?? 0, "Hours")
+                    unit(parts.minute ?? 0, "Minutes")
+                    unit(parts.second ?? 0, "Seconds")
+                }
             }
             .accessibilityElement(children: .combine)
         }
