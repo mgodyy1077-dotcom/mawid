@@ -13,6 +13,11 @@ on:
 permissions:
   contents: write
 
+# A newer push cancels an older run that is still going.
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: Test + screenshots
@@ -69,8 +74,26 @@ jobs:
             -project Mawid.xcodeproj -scheme Mawid \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath build/TestResults.xcresult \
-            | tee build-test.log | grep -E "Test Case|error:|\*\* TEST" || true
+            -parallel-testing-enabled NO \
+            | tee build-test.log | grep -E "Test [Cc]ase|error:|\*\* TEST" || true
           grep -q "\*\* TEST SUCCEEDED \*\*" build-test.log
+
+      - name: Save screenshots to the repository (AppStore/screenshots)
+        if: success() && github.event_name == 'push'
+        run: |
+          mkdir -p AppStore/screenshots/en-US AppStore/screenshots/ar-SA
+          cp screenshots/en-*.png AppStore/screenshots/en-US/ 2>/dev/null || true
+          cp screenshots/ar-*.png AppStore/screenshots/ar-SA/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add AppStore/screenshots
+          if git diff --cached --quiet; then
+            echo "No screenshot changes"
+          else
+            git commit -m "Update App Store screenshots"
+            git pull --rebase origin main
+            git push
+          fi
 
       - name: Release build check
         run: |
