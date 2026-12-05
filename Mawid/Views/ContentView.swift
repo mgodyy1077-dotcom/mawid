@@ -55,6 +55,7 @@ struct ContentView: View {
                 Section("Upcoming") {
                     ForEach(upcoming) { event in
                         NavigationLink(value: event.id) { EventRow(event: event) }
+                            .accessibilityIdentifier("eventRow")
                     }
                     .onDelete { offsets in
                         store.delete(ids: offsets.map { upcoming[$0].id })
@@ -65,6 +66,7 @@ struct ContentView: View {
                 Section("Past") {
                     ForEach(past) { event in
                         NavigationLink(value: event.id) { EventRow(event: event) }
+                            .accessibilityIdentifier("eventRow")
                     }
                     .onDelete { offsets in
                         store.delete(ids: offsets.map { past[$0].id })

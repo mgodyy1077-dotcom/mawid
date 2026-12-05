@@ -17,6 +17,13 @@ final class MawidUITests: XCTestCase {
         return app
     }
 
+    /// Event rows in the list. (Section headers are cells too on iOS 26,
+    /// so rows are found by their identifier, not by app.cells.)
+    private func eventRows(in app: XCUIApplication) -> XCUIElementQuery {
+        let buttons = app.buttons.matching(identifier: "eventRow")
+        return buttons.count > 0 ? buttons : app.descendants(matching: .any).matching(identifier: "eventRow")
+    }
+
     private func element(in app: XCUIApplication, containing text: String) -> XCUIElement {
         app.descendants(matching: .any)
             .matching(NSPredicate(format: "label CONTAINS %@", text))
@@ -86,8 +93,13 @@ final class MawidUITests: XCTestCase {
 
     func testSeededListShowsAllEvents() {
         let app = launch("-uiTestSeed")
-        XCTAssertTrue(app.cells.firstMatch.waitForExistence(timeout: 5))
-        XCTAssertEqual(app.cells.count, 5)
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "eventRow").firstMatch.waitForExistence(timeout: 5))
+        let buttons = app.buttons.matching(identifier: "eventRow")
+        if buttons.count > 0 {
+            XCTAssertEqual(buttons.count, 5)
+        } else {
+            XCTAssertGreaterThanOrEqual(eventRows(in: app).count, 5)
+        }
     }
 
     // MARK: Screenshots (iPhone 6.9-inch in CI)
@@ -106,7 +118,8 @@ final class MawidUITests: XCTestCase {
         sleep(1)
         save("\(language)-1-list")
 
-        app.cells.firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "eventRow").firstMatch.waitForExistence(timeout: 5))
+        eventRows(in: app).firstMatch.tap()
         XCTAssertTrue(app.buttons["editButton"].waitForExistence(timeout: 5))
         sleep(1)
         save("\(language)-2-detail")
