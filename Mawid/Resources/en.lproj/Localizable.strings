@@ -1,0 +1,10 @@
+"privacy_body" = "Mawid works entirely on your device. Your events are stored only on this iPhone and are never sent to us or anyone else. The app has no accounts, no ads, no analytics and no tracking, and it never connects to the internet. If you turn on reminders, iOS schedules them locally. Deleting the app deletes all of its data.";
+"notification_body" = "Today is the day!";
+"share_today" = "%@ is today!";
+"share_left" = "%1$@: %2$ld days left";
+"share_ago" = "%1$@: %2$ld days ago";
+"seed_vacation" = "Summer vacation";
+"seed_wedding" = "Sara's wedding";
+"seed_graduation" = "Graduation day";
+"seed_birthday" = "Dad's birthday";
+"seed_running" = "Started running";
